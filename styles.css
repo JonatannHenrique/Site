@@ -1,0 +1,104 @@
+:root{
+  --bg-1: #0a0a1a;
+  --glass: rgba(255,255,255,0.06);
+  --card: rgba(10,10,30,0.7);
+  --accent-1: #7f53ff;
+  --accent-2: #3a6cff;
+  --text: #e6e9ff;
+  --muted: #c7c9e6;
+  --radius: 12px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;background:var(--bg-1);color:var(--text);-webkit-font-smoothing:antialiased}
+
+#bg-canvas{position:fixed;inset:0;z-index:-1;display:block}
+.container{max-width:720px;margin:0 auto;padding:12px}
+.site-header{position:sticky;top:0;padding:6px 0;background:linear-gradient(180deg, rgba(10,10,20,0.45), rgba(10,10,20,0.12));backdrop-filter: blur(6px);z-index:30}
+.site-header .container{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{color:var(--text);text-decoration:none;font-weight:700}
+.main-nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+.nav-toggle{display:none;background:transparent;border:0;color:var(--text);font-size:1.2rem;padding:8px}
+
+.hero{padding:28px 0;display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 120px)}
+.hero-card{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 6px 22px rgba(0,0,0,0.55)}
+.media{width:clamp(64px,10vw,128px);height:auto;flex:0 0 auto}
+
+.media-video{
+  width:100%;
+  height:auto;
+  max-width:100%;
+  aspect-ratio:1/1;
+  display:block;
+  border-radius:999px;
+  object-fit:cover;
+  border:2px solid var(--accent-1);
+}
+
+
+.container > .media-video, .container > .media { margin: 0 auto 14px auto; }
+.hero-content h1{margin:0;font-size:2rem;line-height:1.05;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.lead{color:var(--muted);margin-top:8px}
+.hero-actions{margin-top:18px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+.btn.primary{background:linear-gradient(90deg,var(--accent-2),var(--accent-1));color:#fff}
+.btn.ghost{background:transparent;color:var(--accent-1);border:2px solid rgba(127,83,255,0.08)}
+
+.about{margin:36px auto;padding:24px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:10px}
+
+.experience{margin:20px auto 48px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border-radius:10px}
+.experience h2{margin-top:0;color:var(--accent-1)}
+.exp-highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.exp-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.45);display:flex;flex-direction:column;gap:8px}
+.exp-card h3{margin:0;font-size:1.05rem}
+.exp-card p{margin:0;color:var(--muted);font-size:0.95rem}
+.exp-meta{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:0.85rem}
+.placeholder{color:var(--muted);padding:10px}
+
+
+.links-overlay{position:relative;display:block;margin:-120px auto 24px;z-index:20;max-width:880px;padding:14px 18px;max-height:72vh;overflow:auto;background:linear-gradient(180deg, rgba(10,10,30,0.9), rgba(10,10,30,0.75));border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+.links-overlay .hero-card{background:transparent;box-shadow:none;padding:0}
+
+@media (max-width:1100px){
+  .links-overlay{max-width:720px}
+}
+@media (max-width:700px){
+  .links-overlay{left:12px;right:12px;transform:none;top:72px;margin:12px}
+  .links-overlay .media{width:64px}
+}
+
+.site-footer{padding:18px 0;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+.site-footer .container{display:flex;justify-content:space-between;align-items:center}
+.views .number{color:var(--accent-1);font-weight:800;margin-right:8px}
+
+
+@media (max-width:800px){
+  .hero-card{flex-direction:column;align-items:center;text-align:center}
+  .media{width:100px;height:100px}
+  .media-video{width:100px;height:100px}
+  .main-nav{display:none}
+  .nav-toggle{display:block}
+}
+
+
+#pong-canvas{
+  display:block;
+  margin:18px auto;
+  max-width:92vw;
+  height:auto !important;
+}
+
+
+.hero-card{max-height:52vh;overflow:hidden}
+.hero-card .hero-content{overflow:auto}
+
+
+@media (max-height:500px){
+  .hero{min-height:420px}
+}
+
+
+.site-header .brand{font-size:0.95rem}
+.main-nav a{margin-left:12px;font-size:0.95rem}
+
+
+.site-footer .container{justify-content:center;gap:12px}
